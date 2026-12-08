@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WNET Fusion</title>
+<meta name="description" content="WNET Fusion — aplikasi Windows untuk TikTok LIVE: request lagu, antrean FT/BOOST, overlay bertema, permainan, poin penonton, dan Interactive World.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1030;--bg2:#121a45;--card:#161f52;--line:#2a3577;--ink:#eef1ff;--mut:#a9b2e0;--b:#2f80ff;--v:#8b3dff;--p:#ff2d6f;--ok:#2ee6a6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px Outfit,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:linear-gradient(90deg,var(--b),var(--v));border:0;color:#fff}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.sec-t{font-size:clamp(28px,3.6vw,44px);margin-bottom:10px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 14px!important;padding-inline-start:7em!important;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.5em;color:var(--mut);font-weight:600}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.nav .logo{height:34px;width:auto}
+.nav nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;max-width:100%}
+.nav nav a{flex:none;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--mut);font-weight:600;white-space:nowrap}
+.nav nav a:hover{color:var(--ink);background:var(--card)}
+</style>
+<header class="nav"><div class="wrap">
+<a href="#top" aria-label="WNET Fusion"><svg class="logo" role="img" aria-label="WNET Fusion" xmlns="http://www.w3.org/2000/svg" viewBox="150 330 1260 300">
+  <title>WNET Fusion</title>
+  <defs><linearGradient id="fu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f80ff"/><stop offset=".55" stop-color="#4f6bff"/><stop offset="1" stop-color="#8b3dff"/></linearGradient></defs>
+  <defs><linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>
+  <g fill="#f5f6fa" stroke="#f5f6fa" stroke-width="6" stroke-linejoin="round">
+    <path d="M178 412 L244 412 L348 568 L333 588 L300 588 Z"/>
+    <path d="M334 552 L398 412 L432 412 L542 566 L524 588 L492 588 L407 488 L364 552 L349 572 Z"/>
+    <path d="M522 506 L598 487 L553 550 Z"/>
+  </g>
+  <path d="M492 398 L606 438 Q612 446 606 454 L512 496 Q494 500 492 484 Z" fill="url(#pl)" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="666" y="398" width="5" height="206" rx="2" fill="#f5f6fa"/>
+  <text x="718" y="503" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="112" fill="#f5f6fa" textLength="522" lengthAdjust="spacingAndGlyphs">WNET</text>
+  <text x="738" y="590" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="84" fill="url(#fu)" textLength="590" lengthAdjust="spacingAndGlyphs">FUSION</text>
+  <g><circle cx="1214" cy="376" r="13" fill="#8b5cf6"/>
+    <text x="1248" y="391" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="40" fill="#f5f6fa">LIVE</text>
+    <g fill="none" stroke="#8b5cf6" stroke-width="7" stroke-linecap="round"><path d="M1352 358 q12 18 0 36"/><path d="M1368 346 q20 30 0 60"/><path d="M1384 336 q28 40 0 80"/></g></g>
+</svg></a>
+<nav><a href="#fitur">Fitur</a><a href="#unduh">Unduh</a><a href="#edisi">Biasa vs Pro</a><a href="#panduan">Panduan</a><a href="#dashboard">Dashboard dari HP</a><a href="#perintah">Perintah</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 80% 10%,color-mix(in srgb,var(--v) 45%,transparent),transparent 70%),radial-gradient(700px 500px at 0% 100%,color-mix(in srgb,var(--b) 35%,transparent),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--p) 18%,transparent);color:#ffd0dd;font-weight:600;font-size:14px;margin-bottom:18px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--p);box-shadow:0 0 0 0 var(--p);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:800}
+.hero h1 span{display:block;background:linear-gradient(90deg,#5aa2ff,#b07cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;color:var(--mut);margin:18px 0 26px;max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px}
+.facts b{display:block;font:800 28px Outfit,sans-serif}.facts span{color:var(--mut);font-size:14px}
+.stage{position:relative;aspect-ratio:16/11}
+.lap{position:absolute;inset:0 8% 10% 0;border-radius:18px;background:#0e1440;border:10px solid #232c66;box-shadow:0 40px 80px #0008;overflow:hidden;display:grid;grid-template-columns:30% 1fr}
+.lap .side{background:#121a4a;padding:12px 10px;display:flex;flex-direction:column;gap:7px}
+.lap .side i{height:12px;border-radius:6px;background:#26306e}.lap .side i.on{background:linear-gradient(90deg,var(--b),var(--v))}
+.lap .main{padding:12px;display:flex;flex-direction:column;gap:9px}
+.np{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:linear-gradient(120deg,#2a3aa8,#5b2bb8)}
+.np .cv{width:44px;height:44px;border-radius:10px;background:conic-gradient(from 30deg,#ff7ac6,#5aa2ff,#2ee6a6,#ff7ac6);flex:none}
+.np b{font:700 13px Outfit;color:#fff;display:block}.np small{color:#cdd3ff;font-size:11px}
+.bar{height:5px;border-radius:3px;background:#ffffff33;margin-top:6px}.bar i{display:block;height:100%;width:58%;background:#fff;border-radius:3px}
+.q{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:#18205a;font-size:11px;color:#dfe3ff}
+.q em{font-style:normal;font-weight:700;font-size:10px;padding:2px 7px;border-radius:999px;color:#fff}
+.t-ft{background:#ff2d6f}.t-vip{background:#8b3dff}.t-bo{background:#f59e0b}.t-reg{background:#3a4590}
+.phone{position:absolute;right:0;bottom:0;width:31%;aspect-ratio:9/18.5;border-radius:26px;background:#05081f;border:7px solid #2b3474;box-shadow:0 30px 60px #000a;overflow:hidden}
+.phone .scr{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#3a2a8a,#0b0f2c 70%)}
+.wheel{position:absolute;left:50%;top:22%;width:64%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:conic-gradient(#ff3fd8 0 60deg,#7a5cff 0 120deg,#35e6ff 0 180deg,#ff6b9d 0 240deg,#b14dff 0 300deg,#2fd3ff 0);border:4px solid #fff;animation:spin 9s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes spin{to{transform:translateX(-50%) rotate(1080deg)}}
+.phone .pin{position:absolute;left:50%;top:19%;transform:translateX(-50%);border:8px solid transparent;border-top:14px solid #fff}
+.phone .chat{position:absolute;left:8%;right:8%;bottom:8%;display:flex;flex-direction:column;gap:5px}
+.phone .chat span{font-size:9px;color:#fff;background:#ffffff1f;padding:4px 7px;border-radius:8px}
+.heart{position:absolute;right:12%;bottom:30%;color:var(--p);font-size:18px;animation:up 2.4s ease-in infinite}
+.heart:nth-child(2){right:22%;animation-delay:.8s}.heart:nth-child(3){right:6%;animation-delay:1.5s}
+@keyframes up{from{transform:translateY(0);opacity:1}to{transform:translateY(-120px);opacity:0}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:560px}}
+</style>
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <div class="live"><i></i>Interactive Streaming Software · Windows</div>
+    <h1>Everything Live.<span>In One Place.</span></h1>
+    <p>Semua kebutuhan TikTok LIVE dalam satu aplikasi: request lagu dari komentar, antrean FT &amp; BOOST, overlay bertema, permainan, poin penonton, sampai Interactive World.</p>
+    <div class="cta"><a class="btn pri" href="#unduh">Unduh gratis</a><a class="btn" href="#panduan">Lihat panduan</a></div>
+    <div class="facts"><div><b>296</b><span>overlay (Pro)</span></div><div><b>8</b><span>tema desain</span></div><div><b>8</b><span>dunia interaktif</span></div><div><b>Gratis</b><span>edisi biasa</span></div></div>
+  </div>
+  <div class="stage" aria-label="Contoh tampilan dashboard WNET dan overlay di HP">
+    <div class="lap">
+      <div class="side"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="main">
+        <div class="np"><div class="cv"></div><div style="flex:1"><b>Dreamy Wave</b><small>request: Nana · FT VIP</small><div class="bar"><i></i></div></div></div>
+        <div class="q"><em class="t-vip">FT VIP</em>Senja di Pelabuhan · @budi</div>
+        <div class="q"><em class="t-ft">FT</em>Lagu Rindu · @ella</div>
+        <div class="q"><em class="t-bo">BOOST ×3</em>Neon Nights · @dodi</div>
+        <div class="q"><em class="t-reg">Reguler</em>Pagi Cerah · @sari</div>
+        <div class="q"><em class="t-reg">Reguler</em>Melodi Kita · @rian</div>
+      </div>
+    </div>
+    <div class="phone"><div class="scr"></div><div class="pin"></div><div class="wheel"></div>
+      <div class="chat"><span>Ani: !play lagu rindu</span><span>Budi: !ft senja</span><span>Cici: !spin</span></div>
+      <i class="heart">♥</i><i class="heart">♥</i><i class="heart">♥</i></div>
+  </div>
+</div><p class="wrap" style="color:var(--mut);font-size:13px;margin-top:14px">Gambar di atas ilustrasi; nama lagu dan penonton hanya contoh.</p></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.f .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--b),var(--v));margin-bottom:12px}
+.f .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:19px;margin-bottom:6px}.f p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<section class="band" id="fitur" style="background:var(--bg2)"><div class="wrap">
+<h2 class="sec-t">Fitur untuk live yang lebih hidup</h2>
+<p class="lead">Dibuat untuk streamer musik, gaming, dan hiburan. Semua fitur terhubung langsung dengan komentar, like, gift, follow, dan share di LIVE kamu.</p>
+<div class="grid" id="fgrid"></div>
+</div></section>
+
+<style>
+.dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.req li{margin:6px 0}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 17px Outfit;background:color-mix(in srgb,var(--b) 25%,transparent);color:var(--ink)}
+ol.steps b.h{display:block}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+@media(max-width:820px){.dl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="unduh"><div class="wrap">
+<h2 class="sec-t">Unduh &amp; pasang</h2>
+<p class="lead">Installer WNET Fusion sudah berisi semua komponen — tidak perlu memasang Node.js atau aplikasi lain. Setelah terpasang, WNET memperbarui dirinya sendiri.</p>
+<div class="dl">
+  <div class="box">
+    <h3 style="font-size:22px;margin-bottom:8px">WNET Fusion untuk Windows — gratis</h3>
+    <p style="color:var(--mut);margin:0 0 18px">Installer edisi biasa (file .zip, ±86 MB). Setelah terunduh, ekstrak lalu jalankan <i>WNET Fusion Setup 0.7.6.exe</i>. Mau versi Pro? Hubungi kami di Discord.</p>
+    <div class="cta"><a class="btn pri" href="https://drive.google.com/file/d/1WhBZEBEBUWKQsZK3GK5OGeVgyrudEjmc/view?usp=drivesdk" target="_blank" rel="noopener">⬇ Unduh WNET Fusion</a><a class="btn" href="https://discord.gg/jYjA5haxv" target="_blank" rel="noopener">Tanya Pro di Discord</a></div>
+    <ul class="req note"><li>Windows 10 / 11, 64-bit</li><li>Koneksi internet untuk TikTok LIVE, YouTube, dan update</li><li>OBS Studio atau TikTok LIVE Studio untuk menampilkan overlay</li></ul>
+  </div>
+  <div class="box">
+    <ol class="steps">
+      <li><div><b class="h">Ekstrak &amp; jalankan installer</b>Klik kanan file .zip → Extract All, lalu buka <i>WNET Fusion Setup 0.7.6.exe</i>. Kalau muncul “Windows melindungi PC Anda”, klik <i>Info selengkapnya</i> → <i>Tetap jalankan</i>.</div></li>
+      <li><div><b class="h">Buka WNET Fusion</b>Dari ikon di desktop atau menu Start. Jendela WNET terbuka seperti aplikasi biasa.</div></li>
+      <li><div><b class="h">Masukkan username TikTok</b>Ketik username kamu, lalu klik <i>Masuk &amp; Hubungkan ke Live</i> saat kamu sudah mulai LIVE.</div></li>
+      <li><div><b class="h">Update otomatis</b>Versi baru dipasang sendiri saat kamu tidak sedang LIVE. Cukup tutup dan buka ulang WNET.</div></li>
+    </ol>
+  </div>
+</div></div></section>
+
+<style>
+.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ed .box h3{font-size:22px;margin-bottom:10px}.ed ul{margin:0;padding-left:20px}.ed li{margin:5px 0}
+.ed .pro{border-color:#f59e0b;background:linear-gradient(160deg,color-mix(in srgb,#f59e0b 14%,var(--card)),var(--card))}
+@media(max-width:760px){.ed{grid-template-columns:1fr}}
+</style>
+<section class="band" id="edisi"><div class="wrap">
+<h2 class="sec-t">Biasa atau Pro?</h2>
+<p class="lead">Edisi biasa gratis dan sudah cukup untuk live harian. Pro menambah fitur yang membuat penonton makin aktif dan loyal. Keduanya aplikasi terpisah.</p>
+<div class="ed">
+  <div class="box"><h3>WNET Fusion — gratis</h3><ul>
+    <li>Request lagu YouTube, YouTube Music, Spotify + lirik</li><li>Antrean, skip, blacklist, moderator otomatis</li>
+    <li>Alert, chat, tap, target, timer, subtitle, TTS, donasi</li><li>Spin Wheel, undian, voting, Mobile Legends</li>
+    <li>2 tema overlay: MacBook/iOS &amp; Ocean Bubble</li><li>Kontrol dari HP, update otomatis</li></ul></div>
+  <div class="box pro"><h3>⭐ WNET Fusion Pro</h3><ul>
+    <li>Semua fitur edisi biasa, plus:</li><li>Saldo FT, FT VIP &amp; FT VVIP (lagu jalur cepat dari gift/donasi)</li>
+    <li>Overlay Video YouTube (MV) &amp; 8 tema overlay (296 overlay)</li><li>Poin, level, rank season, BOOST &amp; Points Drop</li>
+    <li>Interactive World, Lelang, Eliminasi, Battle PK, Gift Battle</li><li>Romanisasi &amp; terjemahan lirik, efek menang/ZONK, sinkron Cloud</li>
+    <li>Overlay tanpa tanda “WNET Fusion”</li></ul>
+    <div class="cta" style="margin-top:16px"><a class="btn pri" href="https://discord.gg/jYjA5haxv" target="_blank" rel="noopener">Tanya Pro di Discord</a></div></div>
+</div></div></section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:18px}
+.tabs button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:600 15px Inter;cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(90deg,var(--b),var(--v));color:#fff;border-color:transparent}
+.pane{display:none}.pane.on{display:block}
+.pane .box h3{font-size:21px;margin-bottom:12px}
+code{background:color-mix(in srgb,var(--v) 22%,transparent);padding:1px 7px;border-radius:6px;font-size:.92em}
+</style>
+<section class="band" id="panduan" style="background:var(--bg2)"><div class="wrap">
+<h2 class="sec-t">Panduan pemakaian</h2>
+<p class="lead">Langkah singkat untuk hal-hal yang paling sering ditanyakan.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="panes"></div>
+</div></section>
+
+<style>
+.hp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px;align-items:center}
+.hpbox{background:linear-gradient(135deg,color-mix(in srgb,var(--b) 30%,var(--card)),color-mix(in srgb,var(--v) 30%,var(--card)));border-radius:24px;padding:26px;border:1px solid var(--line)}
+.addr{font:700 clamp(20px,3vw,28px) Outfit;letter-spacing:.01em;margin:6px 0 14px;overflow-wrap:anywhere}
+.pin{display:inline-flex;gap:6px}.pin i{font-style:normal;width:36px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--bg);font:800 20px Outfit}
+@media(max-width:820px){.hp{grid-template-columns:1fr}}
+</style>
+<section class="band" id="dashboard"><div class="wrap hp">
+  <div>
+    <h2 class="sec-t">Kontrol LIVE dari HP</h2>
+    <p class="lead" style="margin-bottom:18px">Dashboard WNET bisa dibuka dari HP atau tablet yang tersambung ke WiFi yang sama dengan laptop. Cocok untuk mengatur antrean, skip lagu, atau memutar Spin Wheel sambil kamu tetap di depan kamera.</p>
+    <ol class="steps">
+      <li><div><b class="h">Buka menu Alat &amp; Sistem di WNET</b>Cari bagian <i>Akses dari HP / perangkat lain</i>.</div></li>
+      <li><div><b class="h">Centang “Izinkan perangkat lain”</b>WNET menampilkan alamat dashboard dan PIN 6 angka.</div></li>
+      <li><div><b class="h">Buka alamatnya di browser HP</b>Masukkan PIN. Selesai — dashboard yang sama tampil di HP.</div></li>
+    </ol>
+    <p class="note">Laptop dan HP harus di WiFi yang sama. Ganti PIN kalau pernah memakai WiFi umum; semua perangkat lain otomatis keluar.</p>
+  </div>
+  <div class="hpbox" aria-label="Contoh alamat dan PIN">
+    <div style="color:var(--mut);font-size:14px">Contoh tampilan di WNET</div>
+    <div class="addr">http://192.168.1.7:3000</div>
+    <div class="pin"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>6</i></div>
+    <p class="note" style="margin-bottom:0">Alamat dan PIN di atas hanya contoh. Pakai yang muncul di WNET kamu.</p>
+  </div>
+</div></section>
+
+<style>
+.cmds{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+.cmds th,.cmds td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmds th{font:700 14px Outfit;color:var(--mut);background:color-mix(in srgb,var(--v) 10%,var(--card))}
+.cmds td:first-child{white-space:nowrap;font-weight:700}
+.cmdbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.cmdbar input{flex:1;min-width:200px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
+</style>
+<section class="band" id="perintah" style="background:var(--bg2)"><div class="wrap">
+<h2 class="sec-t">Perintah komentar penonton</h2>
+<p class="lead">Penonton cukup mengetik perintah ini di kolom komentar LIVE. Nama perintah bisa diubah streamer di WNET; ini nama bawaannya. Perintah bertanda ⭐ khusus WNET Fusion Pro.</p>
+<div class="cmdbar"><input id="cq" type="search" placeholder="Cari perintah, mis. boost" aria-label="Cari perintah"><button class="btn" id="copyAll" type="button">Salin daftar</button></div>
+<table class="cmds stack"><thead><tr><th>Perintah</th><th>Fungsi</th><th>Contoh</th></tr></thead><tbody id="cbody"></tbody></table>
+<p class="note" id="cnone" hidden>Tidak ada perintah yang cocok.</p>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:26px max(5vw,16px);color:var(--mut);font-size:14px}
+footer a{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+  <b style="font:800 20px Outfit;color:var(--ink)">WNET Fusion</b>
+  <div>Dikembangkan oleh <a href="https://www.tiktok.com/@its_xfigakim" target="_blank" rel="noopener">@its_xfigakim</a> · <a href="https://www.tiktok.com/@wnet.official" target="_blank" rel="noopener">@wnet.official</a> · <a href="https://discord.gg/jYjA5haxv" target="_blank" rel="noopener">Discord WNET</a></div>
+  <div>WNET Fusion tidak berafiliasi dengan TikTok.</div>
+</div></footer>
+
+<script>
+{
+const IC={music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',game:'<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>',star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 1 1 4.5-1.5A2.5 2.5 0 1 1 16.5 8"/>',text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',cloud:'<path d="M17.5 19H8a6 6 0 1 1 5.7-8h1.8a4 4 0 0 1 2 8z"/>'};
+const F=[
+['music','Request lagu dari komentar','YouTube, YouTube Music, dan Spotify, lengkap dengan lirik. Pro: romanisasi Korea/Jepang/Mandarin dan terjemahan.'],
+['list','Antrean adil','Urutan jelas dan tidak bisa diatur penonton. Pro: FT, FT VIP/VVIP, BOOST War, dan hadiah FT dari tap-tap.'],
+['layers','Overlay bertema','Edisi biasa: MacBook/iOS & Ocean Bubble. Pro: 8 tema, 296 overlay. Tinggal salin URL ke OBS atau TikTok LIVE Studio.'],
+['game','Permainan LIVE','Spin Wheel, undian, voting, dan skor Mobile Legends. Pro: Battle PK, lelang, eliminasi, gift battle.'],
+['star','Poin, level & rank season (Pro)','Penonton mengumpulkan poin dari interaksi, naik level, bersaing di rank season, dan ikut Points Drop.'],
+['globe','Interactive World (Pro)','8 dunia (Airlines, Cruise, Railway, Cafe, Idol Concert, Warnet, Theme Park, City) yang digerakkan komentar dan gift penonton.'],
+['gift','Alert & donasi','Alert gift, follow, share, join, dan donasi Saweria/Trakteer dengan efek layar, TTS, dan suara.'],
+['text','Subtitle & alat live','Subtitle, running text, timer, durasi LIVE, countdown opening, closing credit, dan rekap LIVE.'],
+['cloud','Update otomatis','Versi baru terpasang sendiri saat tidak LIVE. Pro: pengaturan, saldo FT, dan poin tersinkron antar komputer.']];
+document.getElementById('fgrid').innerHTML=F.map(([i,t,d])=>`<article class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></div><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const G=[
+['Menghubungkan ke LIVE',['Mulai LIVE dulu di TikTok (HP atau TikTok LIVE Studio).','Buka WNET, ketik username TikTok kamu tanpa @.','Klik <b>Masuk &amp; Hubungkan ke Live</b>. Status di atas berubah jadi <i>Terhubung</i>.','Kalau gagal, pastikan LIVE sudah berjalan lalu coba lagi.']],
+['Request lagu',['Buka menu <b>Musik</b> dan pilih sumber lagu (YouTube, YouTube Music, atau Spotify).','Penonton mengetik <code>!play judul lagu</code> di komentar.','Lagu masuk antrean sesuai urutan.','Skip, hapus, atau pindahkan lagu langsung dari dashboard. Moderator bisa <code>!skip</code> — WNET mengingat moderator otomatis.']],
+['Overlay di OBS / TikTok Studio',['Buka <b>Overlay per Tema</b>, pilih tema, lalu kategori.','Klik <b>⚙ Atur</b> untuk mengubah warna, font, gerakan, efek, dan posisi.','Klik <b>Salin URL</b>.','Di OBS: Sources → + → Browser, tempel URL. Di TikTok LIVE Studio: Tambah sumber → Link/Browser, tempel URL.','Latar overlay sudah transparan; atur ukuran sesuai yang tertulis di kartu overlay.']],
+['Spin Wheel & undian',['Buka menu <b>Spin Wheel</b>, isi daftar hadiah. Tulis <i>ZONK</i> untuk hadiah kosong.','Pasang overlay Spin Wheel dari tema pilihanmu.','Putar dari dashboard, atau atur pemicu dari gift/perintah.','Roda muncul saat berputar lalu hilang sendiri. Hasil dipilih acak dan adil oleh sistem.']],
+['FT & BOOST (Pro)',['Atur gift atau donasi yang memberi FT di menu <b>FT</b>.','Penonton yang punya simpanan FT mengetik <code>!ft judul lagu</code>. FT selalu di atas BOOST.','BOOST: <code>!boost 3</code> menaikkan lagu sendiri; penonton lain bisa menyalip dengan BOOST lebih besar.','Opsional: hadiah FT dari tap-tap — atur jumlah tap dan jumlah FT-nya.']],
+['Interactive World (Pro)',['Buka <b>Interaksi &amp; permainan → Interactive World</b>.','Pilih dunia, klik <b>Aktifkan</b>.','Tambahkan Browser Source <code>/world.html</code> di OBS/TikTok Studio (alamat lengkapnya ada di WNET).','Penonton yang komen, like, gift, follow, atau share otomatis ikut masuk ke dunia.']]];
+const tabs=document.getElementById('tabs'),panes=document.getElementById('panes');
+tabs.innerHTML=G.map(([t],i)=>`<button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i===0}">${t}</button>`).join('');
+panes.innerHTML=G.map(([t,s],i)=>`<div class="pane${i===0?' on':''}" id="p${i}" role="tabpanel" aria-labelledby="t${i}"><div class="box"><h3>${t}</h3><ol class="steps">${s.map(x=>`<li><div>${x}</div></li>`).join('')}</ol></div></div>`).join('');
+function show(i){tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));panes.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',j===i));}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...tabs.children].indexOf(b));});
+tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:-1)+G.length)%G.length;show(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({inline:'nearest',block:'nearest'});}});
+
+const C=[
+['!play','Request lagu','!play senja di pelabuhan'],['!skip','Lewati lagu (moderator langsung; penonton jadi vote)','!skip'],
+['!cancel / !batal','Batalkan request sendiri','!cancel'],['!queue','Lihat antrean','!queue'],['!myqueue','Lihat posisi lagu sendiri','!myqueue'],
+['!song','Lagu yang sedang diputar','!song'],['!hadir','Tanda masih menonton (pengingat peminta lagu)','!hadir'],
+['!spin','Putar Spin Wheel (kalau diizinkan streamer)','!spin'],['!tts','Kirim pesan suara (kalau diaktifkan)','!tts halo kak'],['!help','Daftar perintah','!help'],
+['⭐ !ft','Request lagu memakai simpanan FT (di atas BOOST & reguler)','!ft lagu rindu'],['⭐ !ftvip / !ftvvip','Request FT VIP / VVIP — tingkat paling atas','!ftvip neon nights'],
+['⭐ !boost','Menaikkan lagu sendiri; bisa disalip BOOST lebih besar','!boost 3'],['⭐ !buyboost','Tukar poin jadi BOOST','!buyboost 2'],
+['⭐ !poin','Cek poin, level, dan rank','!poin'],['⭐ !rank','Cek rank season','!rank'],['⭐ !ambil','Ambil Points Drop','!ambil']];
+const tb=document.getElementById('cbody'),cq=document.getElementById('cq'),none=document.getElementById('cnone');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){const q=cq.value.trim().toLowerCase();const r=C.filter(c=>!q||c.join(' ').toLowerCase().includes(q));tb.innerHTML=r.map(([a,b,c])=>`<tr><td><code>${esc(a)}</code></td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');none.hidden=r.length>0;}
+cq.addEventListener('input',render);render();
+document.getElementById('copyAll').addEventListener('click',async e=>{const t=C.map(([a,b])=>`${a} — ${b}`).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Tersalin ✓';}catch{e.target.textContent='Gagal menyalin';}setTimeout(()=>e.target.textContent='Salin daftar',1800);});
+}
+</script>
+</body>
+</html>
