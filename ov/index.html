@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>WNET Overlay</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent}#m{display:none;font:16px Segoe UI,sans-serif;color:#fff;padding:12px}</style>
+</head><body>
+<!-- Halaman perantara WNET Fusion: TikTok LIVE Studio menolak link localhost, jadi link https ini
+     menampilkan overlay dari WNET di komputer sendiri. Contoh: /ov/?o=1bd8qjk1sfp2w6  (Pro, port 3000)
+     atau /ov/?p=3002&o=... (edisi biasa). -->
+<div id="m">Buka WNET Fusion di komputer ini dulu, lalu muat ulang sumber ini.</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var port = /^\d{4,5}$/.test(q.get('p') || '') ? q.get('p') : '3000';
+  var id = (q.get('o') || '').replace(/[^a-z0-9]/gi, '').slice(0, 32);
+  if (!id) { document.getElementById('m').style.display = 'block'; return; }
+  var f = document.createElement('iframe');
+  f.allow = 'autoplay; encrypted-media';
+  f.src = 'http://localhost:' + port + '/o/' + id;
+  document.body.appendChild(f);
+})();
+</script>
+</body></html>
