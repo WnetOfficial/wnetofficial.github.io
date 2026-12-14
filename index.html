@@ -148,16 +148,16 @@ ol.steps b.h{display:block}
 <div class="dl">
   <div class="box">
     <h3 style="font-size:22px;margin-bottom:8px">WNET Fusion untuk Windows — gratis</h3>
-    <p style="color:var(--mut);margin:0 0 18px">Installer edisi biasa (file .zip, ±86 MB). Setelah terunduh, ekstrak lalu jalankan <i>WNET Fusion Setup 0.7.6.exe</i>. Mau versi Pro? Hubungi kami di Discord.</p>
-    <div class="cta"><a class="btn pri" href="https://drive.google.com/file/d/1WhBZEBEBUWKQsZK3GK5OGeVgyrudEjmc/view?usp=drivesdk" target="_blank" rel="noopener">⬇ Unduh WNET Fusion</a><a class="btn" href="https://discord.gg/jYjA5haxv" target="_blank" rel="noopener">Tanya Pro di Discord</a></div>
+    <p style="color:var(--mut);margin:0 0 18px">Installer edisi biasa versi 0.9.9 (file .zip berisi .exe, ±56 MB). Ekstrak, lalu jalankan — tidak perlu hak Administrator. Mau versi Pro? Hubungi kami di Discord.</p>
+    <div class="cta"><a class="btn pri" href="https://drive.google.com/file/d/1-JT2XJKJjVcpRNhngekzedFiAEzP3l7E/view?usp=sharing" target="_blank" rel="noopener">⬇ Unduh WNET Fusion</a><a class="btn" href="https://discord.gg/jYjA5haxv" target="_blank" rel="noopener">Tanya Pro di Discord</a></div>
     <ul class="req note"><li>Windows 10 / 11, 64-bit</li><li>Koneksi internet untuk TikTok LIVE, YouTube, dan update</li><li>OBS Studio atau TikTok LIVE Studio untuk menampilkan overlay</li></ul>
   </div>
   <div class="box">
     <ol class="steps">
-      <li><div><b class="h">Ekstrak &amp; jalankan installer</b>Klik kanan file .zip → Extract All, lalu buka <i>WNET Fusion Setup 0.7.6.exe</i>. Kalau muncul “Windows melindungi PC Anda”, klik <i>Info selengkapnya</i> → <i>Tetap jalankan</i>.</div></li>
+      <li><div><b class="h">Ekstrak &amp; jalankan installer</b>Klik kanan file .zip → Extract All, lalu buka <i>WNET Fusion Setup 0.9.9.exe</i> dan klik <i>Instal</i>. Kalau muncul “Windows melindungi PC Anda”, klik <i>Info selengkapnya</i> → <i>Tetap jalankan</i>. Ikon dibuat di Desktop &amp; Start Menu dan aplikasi terdaftar di Settings › Apps.</div></li>
       <li><div><b class="h">Buka WNET Fusion</b>Dari ikon di desktop atau menu Start. Jendela WNET terbuka seperti aplikasi biasa.</div></li>
       <li><div><b class="h">Masukkan username TikTok</b>Ketik username kamu, lalu klik <i>Masuk &amp; Hubungkan ke Live</i> saat kamu sudah mulai LIVE.</div></li>
-      <li><div><b class="h">Update otomatis</b>Versi baru dipasang sendiri saat kamu tidak sedang LIVE. Cukup tutup dan buka ulang WNET.</div></li>
+      <li><div><b class="h">Update otomatis</b>Versi baru dipasang sendiri saat kamu tidak sedang LIVE. Cukup tutup dan buka ulang WNET. Pengaturan, saldo FT, poin, dan link overlay tetap aman.</div></li>
     </ol>
   </div>
 </div></div></section>
@@ -264,7 +264,13 @@ const F=[
 ['globe','Interactive World (Pro)','8 dunia (Airlines, Cruise, Railway, Cafe, Idol Concert, Warnet, Theme Park, City) yang digerakkan komentar dan gift penonton.'],
 ['gift','Alert & donasi','Alert gift, follow, share, join, dan donasi Saweria/Trakteer dengan efek layar, TTS, dan suara.'],
 ['text','Subtitle & alat live','Subtitle, running text, timer, durasi LIVE, countdown opening, closing credit, dan rekap LIVE.'],
-['cloud','Update otomatis','Versi baru terpasang sendiri saat tidak LIVE. Pro: pengaturan, saldo FT, dan poin tersinkron antar komputer.']];
+['cloud','Update otomatis','Versi baru terpasang sendiri saat tidak LIVE. Pro: pengaturan, saldo FT, dan poin tersinkron antar komputer.'],
+['layers','Tampilan baru 0.9.8','Pilih tata letak Panggung, Menu kiri, Terang, atau Klasik. Semua fitur dikelompokkan per fungsi, ada pencarian fitur.'],
+['game','OBS & TikTok LIVE Studio Trigger','Gift, perintah, like, follow, dan share bisa mengganti scene, menampilkan source, atau menekan tombol pintas LIVE Studio.'],
+['gift','Donasi tanpa ribet','Saweria & Trakteer langsung. Sociabuzz, Tako, Sibagi, BagiBagi, Ko-fi lewat alamat webhook tetap — tempel sekali saja.'],
+['star','Random Event','Diskon BOOST, poin ganda, request & spin gratis, hujan poin, tebak lagu kilat — buat event sendiri, muncul acak saat LIVE.'],
+['text','Overlay baru','Gift Jar, Credit Title akhir live, Branding berputar, Product Pin TikTok Shop, Tarik Tambang, Rebutan Tahta, Heart Pile, Text Motion.'],
+['music','YouTube Live & Soundboard','Chat YouTube Live digabung dengan TikTok, soundboard dengan pilihan output audio, dan logo rank untuk penonton.']];
 document.getElementById('fgrid').innerHTML=F.map(([i,t,d])=>`<article class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></div><h3>${t}</h3><p>${d}</p></article>`).join('');
 
 const G=[
@@ -288,7 +294,9 @@ const C=[
 ['!spin','Putar Spin Wheel (kalau diizinkan streamer)','!spin'],['!tts','Kirim pesan suara (kalau diaktifkan)','!tts halo kak'],['!help','Daftar perintah','!help'],
 ['⭐ !ft','Request lagu memakai simpanan FT (di atas BOOST & reguler)','!ft lagu rindu'],['⭐ !ftvip / !ftvvip','Request FT VIP / VVIP — tingkat paling atas','!ftvip neon nights'],
 ['⭐ !boost','Menaikkan lagu sendiri; bisa disalip BOOST lebih besar','!boost 3'],['⭐ !buyboost','Tukar poin jadi BOOST','!buyboost 2'],
-['⭐ !poin','Cek poin, level, dan rank','!poin'],['⭐ !rank','Cek rank season','!rank'],['⭐ !ambil','Ambil Points Drop','!ambil']];
+['⭐ !poin','Cek poin, level, dan rank (dengan logo rank)','!poin'],['⭐ !cekboost','Cek sisa BOOST milikmu','!cekboost'],['!profil','Kartu profil penonton: poin, rank, FT, streak hadir','!profil'],
+['!absen','Absen hadir harian (streak 🔥3/🔥7/🔥30)','!absen'],['!info','Tampilkan papan cara request','!info'],['!history','Lagu yang sudah diputar','!history'],
+['!play … untuk @nama','Lagu persembahan untuk teman','!play kangen untuk @nana'],['⭐ !papanft','Tampilkan papan simpanan FT','!papanft'],['⭐ !topminggu / !topbulan','Papan TOP mingguan / bulanan','!topminggu'],['⭐ !kirim','Kirim poin ke penonton lain','!kirim 50 @nana'],['⭐ !top','Daftar poin tertinggi','!top'],['⭐ !rank','Cek rank season','!rank'],['⭐ !ambil','Ambil Points Drop','!ambil']];
 const tb=document.getElementById('cbody'),cq=document.getElementById('cq'),none=document.getElementById('cnone');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){const q=cq.value.trim().toLowerCase();const r=C.filter(c=>!q||c.join(' ').toLowerCase().includes(q));tb.innerHTML=r.map(([a,b,c])=>`<tr><td><code>${esc(a)}</code></td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');none.hidden=r.length>0;}
